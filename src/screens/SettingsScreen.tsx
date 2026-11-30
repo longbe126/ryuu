@@ -10,42 +10,25 @@ import { LANGUAGES, useT } from '../i18n';
 import { useNav } from '../nav/Nav';
 import { signOut, useSession } from '../data/auth';
 import { setCrossfade, useCrossfade } from '../player/crossfade';
-import { setCrashReports, useCrashReports } from '../data/crashReports';
 import { GlassFill, glassShadow, solidShadow } from '../components/Glass';
 import { useRenderProbe } from '../components/JankMonitor';
 import { useDisplayFont } from '../theme/fonts';
 import { Chevron, Group, GROUP_COLORS, Row, Seg, Toggle } from '../components/SettingsUI';
 import { POP_THEME_NAMES } from '../theme/pop';
-import { useIsAdmin } from './AdminScreen';
 import { deviceInfo } from '../data/logShare';
 
-// "1.2.0 · production · update 01a223b6 · 29/11 02:51 · installed 1.1.0": which app version and which over-the-air update this phone runs (29/11)
 function useVersionText(): string {
   const [text, setText] = React.useState('');
   React.useEffect(() => {
     let alive = true;
     deviceInfo().then((info) => {
-      let channel = '';
-      let at = '';
-      try {
-        const U = require('expo-updates') as typeof import('expo-updates');
-        channel = U.channel ?? '';
-        if (U.createdAt && !U.isEmbeddedLaunch) {
-          const d = U.createdAt;
-          const p = (n: number) => String(n).padStart(2, '0');
-          at = `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
-        }
-      } catch {}
-      const update = info.updateId && info.updateId !== 'embedded' ? `update ${info.updateId.slice(0, 8)}` : 'built-in';
-      // The code's own version (app.json of the running update) first: a phone installed from 1.1.0 runs 1.2.0 code
-      // through updates, and showing only the installed 1.1.0 looked like it never updated (29/11)
       let code = '';
       try {
         const C = (require('expo-constants') as typeof import('expo-constants')).default;
         code = C.expoConfig?.version ?? '';
       } catch {}
       const installed = info.appVersion && code && info.appVersion !== code ? `installed ${info.appVersion}` : '';
-      if (alive) setText([code || info.appVersion || '?', channel, update, at, installed].filter(Boolean).join(' · '));
+      if (alive) setText([code || info.appVersion || '1.2.0', 'Ryuu Edition', installed].filter(Boolean).join(' · '));
     });
     return () => {
       alive = false;
@@ -54,8 +37,6 @@ function useVersionText(): string {
   return text;
 }
 
-// Settings, grouped like the approved 27/11 mockup: Appearance / Playback / Account / Help.
-// Dock options moved to their own page (DockSettingsScreen); Glass vs Pop is chosen in Theme Studio.
 export function SettingsScreen() {
   const df = useDisplayFont();
   const { theme, landscape, resetTheme, setLanguage, setPlayerLook } = useTheme();
@@ -65,9 +46,7 @@ export function SettingsScreen() {
   const session = useSession();
   const profile = useProfile();
   const syncErr = useProfileSyncError();
-  const crashReports = useCrashReports();
   const crossfade = useCrossfade();
-  const isAdmin = useIsAdmin();
   const enter = useRotateEnter();
   useRenderProbe('Cài đặt', { theme, landscape, t, push, pad, session, profile, syncErr, crossfade });
   const pop = theme.style === 'pop';
@@ -103,7 +82,6 @@ export function SettingsScreen() {
         }
       />
       <Row title={t('settings.dock')} hint={t('settings.dockHint')} right={<Chevron />} onPress={() => push({ type: 'dock' })} />
-      {/* Language names are always written in their own language, so everyone can find theirs */}
       <Row
         title={t('settings.language')}
         right={<Seg options={LANGUAGES.map((l) => l.id)} value={theme.language} onSelect={setLanguage} labels={Object.fromEntries(LANGUAGES.map((l) => [l.id, l.label]))} />}
@@ -113,15 +91,13 @@ export function SettingsScreen() {
 
   const playback = (
     <Group label={t('settings.group.playback')} color={GROUP_COLORS.sky}>
-      {/* Crossfade: the old song fades out while the next one fades in over 6 seconds */}
       <Row first title={t('settings.crossfade')} hint={t('settings.crossfadeHint')} right={<Toggle value={crossfade} onChange={setCrossfade} />} />
     </Group>
   );
 
-  // Import playlists from other apps (28/11): Spotify first, more services later
   const imports = (
     <Group label={t('settings.group.import')} color={GROUP_COLORS.sky}>
-      <Row first title="Spotify" hint={t('import.settingsHint')} onPress={() => push({ type: 'import' })} right={<Chevron />} />
+      <Row first title="Spotify & YouTube Music" hint={t('import.settingsHint')} onPress={() => push({ type: 'import' })} right={<Chevron />} />
     </Group>
   );
 
@@ -133,7 +109,6 @@ export function SettingsScreen() {
         title={profile.name || (session?.mode === 'account' ? session.username : t('settings.guestMode'))}
         hint={session?.mode === 'account' ? t('settings.signedInAs', { name: session.username }) : t('settings.guestMode')}
       />
-      {/* Profile not synced: show why + retry */}
       {!!syncErr && <Row title={t('settings.syncRetry')} hint={t('settings.syncError', { msg: syncErr })} onPress={() => syncProfile()} right={<Chevron />} />}
       <Row title={t('settings.reset')} hint={t('settings.resetHint')} onPress={confirmReset} right={<Chevron />} />
     </Group>
@@ -142,14 +117,8 @@ export function SettingsScreen() {
   const versionText = useVersionText();
   const help = (
     <Group label={t('settings.group.help')} color={GROUP_COLORS.pink}>
-      <Row first title={t('settings.support')} hint={t('settings.supportHint')} onPress={() => push({ type: 'support' })} right={<Chevron />} />
-      <Row title={t('settings.log')} hint={t('settings.logHint')} onPress={() => push({ type: 'log' })} right={<Chevron />} />
-      {/* Crash reports (on by default): crash + black-box log go to the developer automatically */}
-      <Row title={t('settings.crashReports')} hint={t('settings.crashReportsHint')} right={<Toggle value={crashReports} onChange={setCrashReports} />} />
-      {/* Only the admin account sees this (the server also refuses everyone else) */}
-      {isAdmin && <Row title="Admin" hint="Devices, health, logs" onPress={() => push({ type: 'admin' })} right={<Chevron />} />}
-      {/* Tap to share / copy it (handy when reporting a bug) */}
-      <Row title={t('settings.version')} hint={versionText || '…'} onPress={() => versionText && Share.share({ message: `ZYX ${versionText}` }).catch(() => {})} />
+      <Row first title={t('settings.log')} hint={t('settings.logHint')} onPress={() => push({ type: 'log' })} right={<Chevron />} />
+      <Row title={t('settings.version')} hint={versionText || '…'} onPress={() => versionText && Share.share({ message: `Ryuu ${versionText}` }).catch(() => {})} />
     </Group>
   );
 
@@ -179,7 +148,6 @@ export function SettingsScreen() {
     </>
   );
 
-  // Landscape: left = Appearance + Playback, right = Account + Help. Each side scrolls on its own
   if (landscape) {
     return (
       <SplitPane
@@ -213,7 +181,6 @@ export function SettingsScreen() {
         paddingRight: pad.right + 16,
       }}
     >
-      {/* just rotated back to portrait: slide up into place (rotateEnter.ts) */}
       <Animated.View entering={enter(0, 'up')}>
         {title}
         {appearance}

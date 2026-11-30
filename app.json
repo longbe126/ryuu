@@ -49,32 +49,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "ZYX cần truy cập ảnh để bạn chọn ảnh đại diện và ảnh bìa cho profile.",
-          "cameraPermission": "ZYX cần dùng camera để bạn chụp ảnh đại diện và ảnh bìa cho profile."
-        }
-      ],
-      [
-        "@sentry/react-native/expo",
-        {
-          "url": "https://de.sentry.io/",
-          "organization": "zyx-sg",
-          "project": "react-native"
+          "photosPermission": "Ryuu cần truy cập ảnh để bạn chọn ảnh đại diện và ảnh bìa cho profile.",
+          "cameraPermission": "Ryuu cần dùng camera để bạn chụp ảnh đại diện và ảnh bìa cho profile."
         }
       ]
     ],
     "runtimeVersion": "1.1.0",
     "updates": {
-      "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0,
-      "requestHeaders": {
-        "expo-channel-name": "preview"
-      },
-      "url": "https://u.expo.dev/7f4dcbef-7a9b-43e4-8cd6-6b6674c0ad03"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "6cb29907-01ac-447f-ad5e-80f83104cad6"
-      }
+      "enabled": false
     },
     "owner": "ryuuseigun",
     "scheme": "Ryuu"
