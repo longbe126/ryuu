@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Zyx",
-    "slug": "zyx",
+    "name": "Ryuu",
+    "slug": "Ryuu",
     "version": "1.2.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.henrywizzrd.zyx",
+      "bundleIdentifier": "com.longbe126.ryuu",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio"
@@ -25,12 +25,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.henrywizzrd.zyx",
+      "package": "com.longbe126.ryuu",
       "permissions": [
-        "android.permission.RECORD_AUDIO",
-        "android.permission.MODIFY_AUDIO_SETTINGS",
-        "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
@@ -77,10 +73,10 @@
     },
     "extra": {
       "eas": {
-        "projectId": "7f4dcbef-7a9b-43e4-8cd6-6b6674c0ad03"
+        "projectId": "6cb29907-01ac-447f-ad5e-80f83104cad6"
       }
     },
-    "owner": "tysonneee",
-    "scheme": "zyx"
+    "owner": "ryuuseigun",
+    "scheme": "Ryuu"
   }
 }
