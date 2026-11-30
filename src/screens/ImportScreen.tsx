@@ -1,6 +1,5 @@
-// Import from Spotify (28/11): paste a public playlist / album link, ZYX looks up every song in its own catalogue and
-// builds a new playlist in the same order. Songs it can't find are listed so the user can look for them by hand.
-// Opened from the + button on the profile (Library) and from Settings
+// Import from Spotify or YouTube Music: paste a public playlist / album link, ZYX looks up every song and
+// builds a new playlist in the same order.
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,14 +11,16 @@ import { Chevron, Group, GROUP_COLORS, PageHeader, Row } from '../components/Set
 import { log } from '../data/applog';
 import { addToPlaylist, createPlaylist, setPlaylistDescription } from '../data/db';
 import { fetchSpotifyList, matchAll, type SpotifyList, type SpotifyTrack } from '../music/spotifyImport';
+import { fetchYtmList, parseYtmLink } from '../music/ytmImport';
 import { musicSupported } from '../music/lazy';
+
+type ImportSummaryList = { name: string; total: number; trackCount: number; cut?: { at: number; waitSec?: number } };
 
 type Step =
   | { s: 'idle' }
   | { s: 'reading' }
   | { s: 'matching'; list: SpotifyList; done: number; found: number }
-  // added = every match, repeats included; repeats = a ZYX song that was already added earlier in this list
-  | { s: 'done'; list: SpotifyList; playlistId: string; added: number; repeats: { from: SpotifyTrack; same: string }[]; missing: SpotifyTrack[] }
+  | { s: 'done'; list: ImportSummaryList; playlistId: string; added: number; repeats: { from: SpotifyTrack; same: string }[]; missing: SpotifyTrack[] }
   | { s: 'error'; msg: string };
 
 export function ImportScreen() {
@@ -32,8 +33,8 @@ export function ImportScreen() {
   const [link, setLink] = useState('');
   const [step, setStep] = useState<Step>({ s: 'idle' });
   const gone = useRef(false);
+
   useEffect(() => {
-    // Keyboard and page lifetime go to the log too: the Library felt frozen after leaving this page (28/11)
     const a = Keyboard.addListener('keyboardDidShow', () => log('ui', 'import: bàn phím hiện'));
     const b = Keyboard.addListener('keyboardDidHide', () => log('ui', 'import: bàn phím ẩn'));
     return () => {
@@ -43,12 +44,58 @@ export function ImportScreen() {
       log('ui', `import: đóng trang (bàn phím ${Keyboard.isVisible() ? 'còn hiện' : 'đã ẩn'})`);
     };
   }, []);
+
   const busy = step.s === 'reading' || step.s === 'matching';
 
   const start = async () => {
     if (busy || !link.trim()) return;
     if (!musicSupported) return setStep({ s: 'error', msg: t('import.unsupported') });
     setStep({ s: 'reading' });
+    const t0 = Date.now();
+
+    // 1. Kiểm tra nếu là link YouTube Music / YouTube Playlist
+    if (parseYtmLink(link)) {
+      try {
+        const ytmList = await fetchYtmList(link);
+        if (gone.current) return;
+        if (!ytmList) return setStep({ s: 'error', msg: t('import.badLink') });
+        if (!ytmList.tracks.length) return setStep({ s: 'error', msg: t('import.empty') });
+
+        const id = createPlaylist(ytmList.name);
+        setPlaylistDescription(id, 'Imported from YouTube Music');
+
+        const repeats: { from: SpotifyTrack; same: string }[] = [];
+        const seen = new Map<string, string>();
+        let added = 0;
+
+        ytmList.tracks.forEach((tr) => {
+          const first = seen.get(tr.id);
+          if (first) {
+            repeats.push({ from: { title: tr.title, artists: [tr.artist], duration: tr.duration ?? 0 }, same: first });
+          } else {
+            seen.set(tr.id, tr.title);
+          }
+          addToPlaylist(id, tr);
+          added++;
+        });
+
+        log('music', `ytm import: "${ytmList.name}" added ${added} tracks (${repeats.length} repeats) in ${Math.round((Date.now() - t0) / 1000)}s`);
+        setStep({
+          s: 'done',
+          list: { name: ytmList.name, total: ytmList.tracks.length, trackCount: ytmList.tracks.length },
+          playlistId: id,
+          added,
+          repeats,
+          missing: [],
+        });
+      } catch (e) {
+        log('error', `ytm import: ${String(e)}`);
+        if (!gone.current) setStep({ s: 'error', msg: t('import.badLink') });
+      }
+      return;
+    }
+
+    // 2. Ngược lại xử lý theo luồng Spotify có sẵn
     let list: SpotifyList | null = null;
     try {
       list = await fetchSpotifyList(link);
@@ -59,13 +106,10 @@ export function ImportScreen() {
     if (!list) return setStep({ s: 'error', msg: t('import.badLink') });
     if (!list.tracks.length) return setStep({ s: 'error', msg: t('import.empty') });
     setStep({ s: 'matching', list, done: 0, found: 0 });
-    const t0 = Date.now();
     const got = await matchAll(list.tracks, (done, found) => !gone.current && setStep({ s: 'matching', list: list!, done, found }), () => gone.current);
     if (gone.current) return;
     const id = createPlaylist(list.name);
     setPlaylistDescription(id, t('import.desc'));
-    // Keep the playlist exactly as on Spotify: a song that shows up again (a real repeat, or another version that
-    // matched the same ZYX song) is added again too, and listed so the user knows (29/11)
     const missing: SpotifyTrack[] = [];
     const repeats: { from: SpotifyTrack; same: string }[] = [];
     const seen = new Map<string, string>();
@@ -79,7 +123,14 @@ export function ImportScreen() {
       added++;
     });
     log('music', `spotify import: "${list.name}" added ${added}/${got.length} (${added - repeats.length} new, ${repeats.length} repeats, ${missing.length} not found)${list.cut ? ` · Spotify stopped at ${list.cut.at}, wait ${list.cut.waitSec ?? '?'}s` : ''} in ${Math.round((Date.now() - t0) / 1000)}s`);
-    setStep({ s: 'done', list, playlistId: id, added, repeats, missing });
+    setStep({
+      s: 'done',
+      list: { name: list.name, total: list.total, trackCount: list.tracks.length, cut: list.cut },
+      playlistId: id,
+      added,
+      repeats,
+      missing,
+    });
   };
 
   const openPlaylist = () => step.s === 'done' && push({ type: 'collection', source: 'local', kind: 'playlist', id: step.playlistId, title: step.list.name });
@@ -100,7 +151,7 @@ export function ImportScreen() {
               value={link}
               onChangeText={setLink}
               editable={!busy}
-              placeholder="https://open.spotify.com/playlist/…"
+              placeholder="https://open.spotify.com/... hoặc music.youtube.com/playlist?list=..."
               placeholderTextColor={textSecondary}
               autoCapitalize="none"
               autoCorrect={false}
@@ -139,7 +190,7 @@ export function ImportScreen() {
         {step.s === 'done' && (
           <>
             <Group label={t('import.result')} color={GROUP_COLORS.sky}>
-              <Row first title={step.list.name} hint={t('import.summary', { added: step.added, total: step.list.tracks.length })} onPress={openPlaylist} right={<Chevron />} />
+              <Row first title={step.list.name} hint={t('import.summary', { added: step.added, total: step.list.trackCount })} onPress={openPlaylist} right={<Chevron />} />
               <Row title={t('import.new', { n: step.added - step.repeats.length })} />
               <Row title={t('import.repeats', { n: step.repeats.length })} />
               <Row title={t('import.notFound', { n: step.missing.length })} />
@@ -148,7 +199,7 @@ export function ImportScreen() {
                   title={step.list.cut.waitSec ? t('import.cutWait', { got: step.list.cut.at, h: Math.max(1, Math.round(step.list.cut.waitSec / 3600)) }) : t('import.cut', { got: step.list.cut.at })}
                 />
               ) : (
-                step.list.total > step.list.tracks.length && <Row title={t('import.partial', { got: step.list.tracks.length, total: step.list.total })} />
+                step.list.total > step.list.trackCount && <Row title={t('import.partial', { got: step.list.trackCount, total: step.list.total })} />
               )}
             </Group>
             {step.repeats.length > 0 && (
