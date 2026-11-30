@@ -1,4 +1,4 @@
-// Dock kiểu ZYX (Cài đặt → Kiểu dock → ZYX), dựng theo trang thử "ZYX – Dock ZYX":
+// Dock kiểu Ryuu (Cài đặt → Kiểu dock → Ryuu), dựng theo trang thử "Ryuu – Dock Ryuu":
 //  - thanh tab kính bo góc vuông (không phải viên thuốc như Apple Music), vệt chọn trượt dưới tab đang mở
 //  - bên phải: bong bóng mini player cố định (ảnh bìa đúc trong khối kính — giống bong bóng của dock Bar)
 //      chạm = mở player (player nở ra từ bong bóng) · giữ ~0,45s = phát / dừng (rung nhẹ)
@@ -35,7 +35,7 @@ const HOLD_MS = 450;
 
 type Tab = Exclude<TabId, 'player'>;
 
-export function ZyxDock({ active, onChange, onOpenPlayer, hidden }: { active: TabId; onChange: (t: TabId) => void; onOpenPlayer: () => void; hidden: boolean }) {
+export function RyuuDock({ active, onChange, onOpenPlayer, hidden }: { active: TabId; onChange: (t: TabId) => void; onOpenPlayer: () => void; hidden: boolean }) {
   const { theme } = useTheme();
   const t = useT();
   const light = theme.colors.glassTint !== 'dark';
@@ -127,7 +127,7 @@ export function ZyxDock({ active, onChange, onOpenPlayer, hidden }: { active: Ta
           <Animated.View style={[{ height: SH, borderRadius: SH / 2, borderCurve: 'continuous' }, glassShadow(0.6, light), searchStyle]}>
             <GlassFill radius={SH / 2} solid={0.35} slab noRim={noRim} />
             <Pressable
-              testID="zyx-search"
+              testID="ryuu-search"
               accessibilityRole="search"
               onPress={goSearch}
               onPressIn={searchSq.in}
@@ -159,7 +159,7 @@ export function ZyxDock({ active, onChange, onOpenPlayer, hidden }: { active: Ta
               const on = id === active;
               const color = on ? accentText : text;
               return (
-                <Pressable key={id} testID={`zyx-tab-${id}`} onPress={() => onChange(id)} style={[styles.cell, { width: tw }]}>
+                <Pressable key={id} testID={`ryuu-tab-${id}`} onPress={() => onChange(id)} style={[styles.cell, { width: tw }]}>
                   <DockGlyph id={id} size={labels ? 26 : 28} color={color} />
                   {labels && (
                     <Text numberOfLines={1} style={{ color, fontSize: 10, fontWeight: '600', marginTop: 2 }}>
@@ -177,7 +177,7 @@ export function ZyxDock({ active, onChange, onOpenPlayer, hidden }: { active: Ta
         <Animated.View ref={bubbleRef} collapsable={false} style={[styles.abs, { right: M, bottom: (H - B) / 2, width: B, height: B }, track ? bubbleOut : null]}>
           <Animated.View style={[{ width: B, height: B, borderRadius: BR, borderCurve: 'continuous' }, solidShadow(track ? 1.15 : 1, light), bubbleStyle]}>
             <Pressable
-              testID="zyx-bubble"
+              testID="ryuu-bubble"
               accessibilityLabel={track ? `${track.title} — ${track.artist}` : t('tab.search')}
               onPress={onBubblePress}
               onLongPress={onBubbleHold}

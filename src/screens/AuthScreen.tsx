@@ -9,9 +9,9 @@ import { useWelcomeScale, WelcomeFrame } from './onboarding/Onboarding';
 import { chooseUsername, cleanUsername, continueAsGuest, EMAIL_RE, PASSWORD_MIN, resendCode, signIn, signInWithGoogle, signUp, USERNAME_RE, usernameExists, verifyCode } from '../data/auth';
 
 // Sign-in screen (first launch, or after Sign out). 27/11: redesigned as the first welcome screen — Pop Lilac poster
-// "PLAY WHAT [YOU] LOVE" with the ZYX sticker and a big record on the right; always this look, whatever the theme.
-//  - 3 choices: Google, a ZYX account, guest
-// ZYX account: username → existing: password; new: "create a new account?" → Gmail + password twice → 6-digit code
+// "PLAY WHAT [YOU] LOVE" with the Ryuu sticker and a big record on the right; always this look, whatever the theme.
+//  - 3 choices: Google, a Ryuu account, guest
+// Ryuu account: username → existing: password; new: "create a new account?" → Gmail + password twice → 6-digit code
 // preview: opened from the admin screen; the buttons only move on, nothing signs in or out.
 
 const TEXT = OB.ink;
@@ -181,7 +181,7 @@ export function AuthScreen({ onDone, preview }: { onDone: () => void; preview?: 
   const mainButton = (label: string, onPress: () => void) =>
     busy ? <ActivityIndicator color={OB.ink} style={{ height: 58 }} /> : <PopButton kind="ink" label={label} onPress={onPress} style={{ marginTop: 6 }} />;
 
-  // The record spans the ZYX sticker and the 4 headline lines; only its rim shows at the right edge
+  // The record spans the Ryuu sticker and the 4 headline lines; only its rim shows at the right edge
   const recSize = block ? block.h + 12 : 0;
 
   return (
@@ -197,7 +197,7 @@ export function AuthScreen({ onDone, preview }: { onDone: () => void; preview?: 
             <View onLayout={(e: LayoutChangeEvent) => setBlock({ top: e.nativeEvent.layout.y, h: e.nativeEvent.layout.height })} style={{ alignSelf: 'flex-start', marginTop: 8 }}>
               <Hard radius={18} offset={5} outer={{ transform: [{ rotate: '-3deg' }] }} style={{ backgroundColor: OB.acc, borderRadius: 18, borderWidth: 3, paddingHorizontal: 16, paddingTop: 2, paddingBottom: 4 }}>
                 <Text allowFontScaling={false} style={{ fontFamily: DISPLAY_FONT, fontWeight: 'normal', fontSize: 56 * scale, color: OB.ink, includeFontPadding: false }}>
-                  ZYX
+                  Ryuu
                 </Text>
               </Hard>
               <Headline size={84 * scale} style={{ marginTop: 18 }}>
@@ -217,7 +217,7 @@ export function AuthScreen({ onDone, preview }: { onDone: () => void; preview?: 
                 <PopButton label="Continue with Google" onPress={google} icon={<Ionicons name="logo-google" size={20} color={OB.ink} />} disabled={busy} />
               </Animated.View>
               <Animated.View entering={FadeInDown.delay(230).duration(420)}>
-                <PopButton kind="ink" label="Sign in with a ZYX account" onPress={() => (preview ? onDone() : reset('username'))} disabled={busy} />
+                <PopButton kind="ink" label="Sign in with a Ryuu account" onPress={() => (preview ? onDone() : reset('username'))} disabled={busy} />
               </Animated.View>
               <Animated.View entering={FadeInDown.delay(310).duration(420)}>
                 <Pressable onPress={guest} hitSlop={8} style={{ alignSelf: 'center', paddingVertical: 8 }} accessibilityRole="button">
@@ -244,7 +244,7 @@ export function AuthScreen({ onDone, preview }: { onDone: () => void; preview?: 
                       ? t('auth.verifyTitle')
                       : step === 'pick'
                         ? t('auth.pickTitle')
-                        : t('auth.zyx')}
+                        : t('auth.ryuu')}
               </Headline>
 
               {/* 6-digit code sent to Gmail */}
@@ -277,7 +277,7 @@ export function AuthScreen({ onDone, preview }: { onDone: () => void; preview?: 
               {step === 'pick' && <Text style={styles.hint}>{t('auth.pickBody')}</Text>}
               {step === 'pick' && field(username, (v) => setUsername(cleanUsername(v)), t('auth.username'), 'at', { onSubmit: pick, autoFocus: true })}
 
-              {/* Username (ZYX account). Editing it goes back to the check step */}
+              {/* Username (Ryuu account). Editing it goes back to the check step */}
               {(step === 'username' || step === 'login' || step === 'signup') &&
                 field(
                   username,

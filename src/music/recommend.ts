@@ -17,7 +17,7 @@
 // Batches are 10 songs; the player asks for the next batch when 4 songs are left (so at song 6 of 10),
 // and the Queue sheet asks for more when scrolled to the bottom.
 //
-// New listeners (27/11): the genres picked on the welcome screen (kv zyx.favGenres) are a fourth source while
+// New listeners (27/11): the genres picked on the welcome screen (kv ryuu.favGenres) are a fourth source while
 // there is little listening history. Two of them are searched on YouTube Music each batch and their songs get a
 // bonus; the bonus shrinks with every song listened to (30 s or more) and is gone after GENRE_FADE songs, from
 // then on the queue follows the user's own taste only. Shown in the Queue as "Your genres".
@@ -114,7 +114,7 @@ export async function suggestNext({
   }
 
   // New listeners: songs from 2 of the genres they picked, weighted by how little they have listened so far
-  const favGenres = kvGet<string[]>('zyx.favGenres') ?? [];
+  const favGenres = kvGet<string[]>('ryuu.favGenres') ?? [];
   const genreWeight = favGenres.length ? Math.max(0, 1 - taste.listens / GENRE_FADE) : 0;
   const genreLists: { genre: string; songs: Song[] }[] = [];
   if (genreWeight > 0) {

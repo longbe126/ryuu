@@ -1,5 +1,5 @@
 -- ============================================================
--- ZYX 005: Tên#tag kiểu Discord + ẩn username
+-- Ryuu 005: Tên#tag kiểu Discord + ẩn username
 --  - Tên hiển thị trùng được, tag trùng được, nhưng cặp Tên#tag là DUY NHẤT (không phân biệt hoa thường)
 --  - Tài khoản mới tự được tag 4 số ngẫu nhiên chưa ai dùng với tên đó
 --  - Username chỉ dùng để đăng nhập: người khác không đọc được nữa
@@ -34,7 +34,7 @@ returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   new.display_name := nullif(btrim(coalesce(new.display_name, '')), '');
   if new.display_name is null then
-    new.display_name := coalesce(new.username, 'zyx');
+    new.display_name := coalesce(new.username, 'ryuu');
   end if;
   new.tag := nullif(btrim(replace(coalesce(new.tag, ''), '#', '')), '');
   if new.tag is null then

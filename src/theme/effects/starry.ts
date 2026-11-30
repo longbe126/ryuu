@@ -5,7 +5,7 @@
 //    sao dày dần về phía dải ngân hà; lớp gần trôi nhanh hơn lớp xa (có chiều sâu)
 // Trời trôi mà không lag: shader chỉ vẽ MỘT LẦN (nền + tinh vân + lớp sao xa). Hai lớp sao vừa / gần là các "sprite" vẽ bằng
 // drawAtlas (một lệnh vẽ cho cả trăm ngôi), chỉ dịch vị trí mỗi khung → GPU gần như không tốn gì (xem StarryDrift trong Ambient.tsx)
-// Bản xem trước trên web (WebGL) cùng thuật toán: artifact "ZYX – Theme Trời sao".
+// Bản xem trước trên web (WebGL) cùng thuật toán: artifact "Ryuu – Theme Trời sao".
 // Hai lỗi đã gặp khi làm bản web, giữ nguyên cách sửa ở đây:
 //  1. smoothstep(a, b, x) phải có a < b (đảo ngược là "không xác định" trên GPU → sao bị cắt thành vệt). Cần đảo thì 1 - smoothstep
 //  2. mật độ theo dải ngân hà tính ở TÂM Ô, không theo từng điểm ảnh (nếu không ngôi sao ở ô bên cạnh bị cắt ngang)

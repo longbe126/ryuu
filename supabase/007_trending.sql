@@ -1,5 +1,5 @@
 -- ============================================================
--- ZYX 007: Trending theo Tháng / Năm
+-- Ryuu 007: Trending theo Tháng / Năm
 -- Edge Function "trending-sync" mỗi ngày lưu bảng xếp hạng bài hát TUẦN của YouTube Charts (Toàn cầu, VN, KR, US)
 -- vào bảng trending_weekly. App cộng dồn các tuần: Tháng = 4-5 tuần gần nhất, Năm = 52 tuần gần nhất.
 --
@@ -61,9 +61,9 @@ grant execute on function public.trending_top(text, int, int) to anon, authentic
 -- Lịch chạy: mỗi ngày 02:23 UTC (09:23 giờ Việt Nam) gọi Edge Function
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
-select cron.unschedule('zyx-trending-sync') where exists (select 1 from cron.job where jobname = 'zyx-trending-sync');
+select cron.unschedule('ryuu-trending-sync') where exists (select 1 from cron.job where jobname = 'ryuu-trending-sync');
 select cron.schedule(
-  'zyx-trending-sync',
+  'ryuu-trending-sync',
   '23 2 * * *',
   $$ select net.http_post(
        url := 'https://ykekybcmliysyvqfyytx.supabase.co/functions/v1/trending-sync',

@@ -1,4 +1,4 @@
-# Skill cho dự án ZYX
+# Skill cho dự án Ryuu
 
 Claude Code tự nhận các skill trong thư mục này khi mở dự án.
 

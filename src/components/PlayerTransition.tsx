@@ -172,7 +172,7 @@ export function PlayerTransition({ open, onClose, onClosed, onOpened, onReopen, 
         sized.value = isSized ? 1 : 0;
         fadeSV.value = isSized && o.fade ? 1 : 0;
         // Ghi nhật ký bằng số thật: đọc lại giá trị chuyển động ngay sau khi gán thì luồng JS còn trả số cũ ("bong bóng 1×1")
-        from = `${o.h > 0 && o.w / o.h > 2.2 ? 'từ viên mini player' : isSized ? 'từ bong bóng dock ZYX' : 'từ bong bóng'} ${Math.round(o.w)}×${Math.round(o.h)}`;
+        from = `${o.h > 0 && o.w / o.h > 2.2 ? 'từ viên mini player' : isSized ? 'từ bong bóng dock Ryuu' : 'từ bong bóng'} ${Math.round(o.w)}×${Math.round(o.h)}`;
         p.value = 0;
         flung.value = 0;
         openSize.current = { W, H };

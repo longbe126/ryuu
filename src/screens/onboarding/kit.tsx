@@ -72,7 +72,7 @@ export function Dots({ at, count = 3 }: { at: number; count?: number }) {
 }
 
 // Vinyl record. Grooves are rings; the light sheen stays still while the record turns (like a real one)
-export function Vinyl({ size, spin = 0, label = 'ZYX', labelColor = OB.acc, border = 2.5, style }: { size: number; spin?: number; label?: string; labelColor?: string; border?: number; style?: StyleProp<ViewStyle> }) {
+export function Vinyl({ size, spin = 0, label = 'Ryuu', labelColor = OB.acc, border = 2.5, style }: { size: number; spin?: number; label?: string; labelColor?: string; border?: number; style?: StyleProp<ViewStyle> }) {
   const reduced = useReducedMotion();
   const r = useSharedValue(0);
   useEffect(() => {

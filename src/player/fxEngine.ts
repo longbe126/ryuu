@@ -41,7 +41,7 @@ function lib(): Api | null {
 export const fxSupported = () => lib() != null;
 
 // ---------- Chế độ đang chọn (nhớ giữa các lần mở app) ----------
-const MODE_KEY = 'zyx:fxMode';
+const MODE_KEY = 'ryuu:fxMode';
 let mode: FxMode = 'off';
 const modeListeners = new Set<() => void>();
 AsyncStorage.getItem(MODE_KEY)
@@ -54,7 +54,7 @@ AsyncStorage.getItem(MODE_KEY)
   .catch(() => {});
 
 // ---------- Tốc độ (Slowed / Sped up), áp cho mọi bài tới khi tắt ----------
-const SPEED_KEY = 'zyx:fxSpeed';
+const SPEED_KEY = 'ryuu:fxSpeed';
 let speed: FxSpeed = 'normal';
 const rate = () => SPEED_RATE[speed];
 const reverbOn = () => speed === 'slowedReverb';

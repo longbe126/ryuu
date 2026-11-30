@@ -33,7 +33,7 @@ async function build(R: number): Promise<string | null> {
   if (Platform.OS === 'web') return null;
   try {
     const FS = require('expo-file-system') as typeof import('expo-file-system');
-    const file = new FS.File(FS.Paths.cache, `zyx-disc-${R}-v${VER}.png`);
+    const file = new FS.File(FS.Paths.cache, `ryuu-disc-${R}-v${VER}.png`);
     if (file.exists) {
       mem.set(R, file.uri);
       return file.uri;

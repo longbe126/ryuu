@@ -11,8 +11,8 @@ import { kvGet, kvSet } from './db';
 const sb = () => (require('../backend/supabase') as typeof import('../backend/supabase')).supabase;
 
 const EVERY_MS = 30 * 60 * 1000; // at most one report every 30 minutes
-const SENT_KEY = 'zyx.healthSent'; // day → number of log lines when that day was last reported
-const AUTO_KEY = 'zyx.problemLogSent'; // day → number of log lines when that day's log was auto-uploaded
+const SENT_KEY = 'ryuu.healthSent'; // day → number of log lines when that day was last reported
+const AUTO_KEY = 'ryuu.problemLogSent'; // day → number of log lines when that day's log was auto-uploaded
 let lastAt = 0;
 let busy = false;
 

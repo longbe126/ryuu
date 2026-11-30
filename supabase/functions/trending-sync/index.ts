@@ -1,4 +1,4 @@
-// ZYX: lưu bảng xếp hạng bài hát TUẦN của YouTube Charts (charts.youtube.com) cho từng khu vực vào bảng trending_weekly.
+// Ryuu: lưu bảng xếp hạng bài hát TUẦN của YouTube Charts (charts.youtube.com) cho từng khu vực vào bảng trending_weekly.
 // Chạy mỗi ngày một lần (pg_cron trong file 007_trending.sql gọi tới). App cộng dồn các tuần đã lưu để ra Top Tháng / Năm.
 //
 // Deploy: Supabase Dashboard → Edge Functions → Deploy a new function → Via Editor → tên "trending-sync"

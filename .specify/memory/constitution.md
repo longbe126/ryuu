@@ -3,9 +3,9 @@ Sync Impact Report
 - Version: (template) → 1.0.0 — first fill from Tyson's working rules (2026-11-21)
 - Templates: plan/spec/tasks templates unchanged; "Constitution Check" in plan-template should test the principles below
 -->
-# ZYX Constitution
+# Ryuu Constitution
 
-ZYX is a music app built with Expo SDK 58 / React Native 0.88 / React 19, iOS first (iPhone 16 Pro Max, iOS 27, sideloaded
+Ryuu is a music app built with Expo SDK 58 / React Native 0.88 / React 19, iOS first (iPhone 16 Pro Max, iOS 27, sideloaded
 with ESign), Android second. The owner (Tyson) works from Windows only, without a Mac or a paid Apple Developer account.
 
 ## Core Principles

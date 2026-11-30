@@ -110,7 +110,7 @@ export function CollectionScreen({ page }: { page: CollectionPage }) {
     };
   }, [page, retry]);
 
-  // Top Tháng / Năm cộng dồn từ bảng xếp hạng tuần (server ZYX)
+  // Top Tháng / Năm cộng dồn từ bảng xếp hạng tuần (server Ryuu)
   useEffect(() => {
     if (page.source !== 'trending') return;
     const p = parseTrendingId(page.id);
@@ -130,7 +130,7 @@ export function CollectionScreen({ page }: { page: CollectionPage }) {
     };
   }, [page, retry]);
 
-  // Playlist công khai của một người dùng: tải từ server ZYX
+  // Playlist công khai của một người dùng: tải từ server Ryuu
   useEffect(() => {
     if (page.source !== 'shared') return;
     let dead = false;

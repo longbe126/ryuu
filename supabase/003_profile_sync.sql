@@ -1,5 +1,5 @@
 -- ============================================================
--- ZYX 003: hồ sơ riêng cho từng tài khoản (đồng bộ tên, #tag, màu, avatar, ảnh bìa)
+-- Ryuu 003: hồ sơ riêng cho từng tài khoản (đồng bộ tên, #tag, màu, avatar, ảnh bìa)
 -- Dán vào Supabase → SQL Editor → Run (SAU file 002; chạy lại nhiều lần cũng không sao)
 -- ============================================================
 

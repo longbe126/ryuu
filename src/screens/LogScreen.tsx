@@ -184,7 +184,7 @@ export function LogScreen({ day = null }: { day?: string | null }) {
           </Pressable>
           <Pressable
             onPress={() =>
-              Alert.alert('Crash the app?', 'ZYX closes immediately. Open it again: the log before the crash is sent to Sentry.', [
+              Alert.alert('Crash the app?', 'Ryuu closes immediately. Open it again: the log before the crash is sent to Sentry.', [
                 { text: 'Cancel', style: 'cancel' },
                 { text: 'Crash', style: 'destructive', onPress: () => Sentry.nativeCrash() },
               ])

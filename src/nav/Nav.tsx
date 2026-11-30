@@ -5,7 +5,7 @@ import { BackHandler } from 'react-native';
 //  - source 'yt': playlist hoặc album trên YouTube Music
 //  - source 'local': playlist tự tạo trong máy
 //  - source 'liked': Liked Songs
-//  - source 'shared': playlist công khai của một người dùng (trên server ZYX), id = id trên server
+//  - source 'shared': playlist công khai của một người dùng (trên server Ryuu), id = id trên server
 export type CollectionPage = {
   type: 'collection';
   source: 'yt' | 'local' | 'liked' | 'shared' | 'trending'; // trending: top Tháng / Năm cộng dồn (id dạng trending:VN:year)
@@ -22,7 +22,7 @@ export type GenrePage = { type: 'genre'; title: string; params: string; color: s
 // Hồ sơ của một người dùng khác (mở từ Tìm kiếm → Người dùng, hoặc bấm vào tên / avatar trong bài đăng)
 export type UserPage = { type: 'user'; id: string };
 // Bảng tin đầy đủ (bấm >> ở mục Bảng tin trên Home)
-export type Page = CollectionPage | ArtistPage | GenrePage | UserPage | { type: 'feed' } | { type: 'themeStudio' } | { type: 'log'; day?: string } /* day: one day's log (YYYY-MM-DD), opened from the Log overview */ | { type: 'stats' } | { type: 'dock' } /* Settings → Dock */ | { type: 'support' } /* Settings → Support ZYX */ | { type: 'import' } /* Import from Spotify */ | { type: 'admin' } | { type: 'adminDevice'; id: string } /* admin dashboard */;
+export type Page = CollectionPage | ArtistPage | GenrePage | UserPage | { type: 'feed' } | { type: 'themeStudio' } | { type: 'log'; day?: string } /* day: one day's log (YYYY-MM-DD), opened from the Log overview */ | { type: 'stats' } | { type: 'dock' } /* Settings → Dock */ | { type: 'support' } /* Settings → Support Ryuu */ | { type: 'import' } /* Import from Spotify */ | { type: 'admin' } | { type: 'adminDevice'; id: string } /* admin dashboard */;
 
 interface NavValue {
   push: (p: Page) => void;

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useMemo } from 'react';
 import { TabIcon } from './TabIcon';
 import { amEndPadding } from './AppleDock';
-import { zxEndPadding } from './ZyxDock';
+import { zxEndPadding } from './RyuuDock';
 import { Cover } from './Cover';
 import { playerOrigin } from './PlayerTransition';
 import { Animated, Easing, LayoutAnimation, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -71,7 +71,7 @@ function contentInsets(insets: { top: number; bottom: number; left: number; righ
     };
   }
   if (mode === 'apple') return { top: insets.top, bottom: insets.bottom, left: insets.left, right: insets.right, endPadding: amEndPadding(insets.bottom) };
-  if (mode === 'zyx') return { top: insets.top, bottom: insets.bottom, left: insets.left, right: insets.right, endPadding: zxEndPadding(insets.bottom) };
+  if (mode === 'ryuu') return { top: insets.top, bottom: insets.bottom, left: insets.left, right: insets.right, endPadding: zxEndPadding(insets.bottom) };
   return {
     top: insets.top,
     bottom: insets.bottom,

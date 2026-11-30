@@ -1,4 +1,4 @@
-// Settings › Support ZYX (28/11): optional donations. Vietnam: the Vietcombank VietQR (same one as the README banner);
+// Settings › Support Ryuu (28/11): optional donations. Vietnam: the Vietcombank VietQR (same one as the README banner);
 // worldwide: PayPal. Nothing is locked behind a donation.
 import React from 'react';
 import { Image, Linking, ScrollView, Text, View } from 'react-native';

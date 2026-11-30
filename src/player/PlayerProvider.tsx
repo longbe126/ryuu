@@ -67,9 +67,9 @@ export type QueueItem = Track & { qid: string; auto?: boolean; why?: SuggestReas
 let qidSeq = 0;
 const single = (t: Track): PlayContext => ({ kind: 'search', id: t.id, title: t.title, thumb: t.thumb });
 const enqueue = (t: Track, ctx: PlayContext, auto = false): QueueItem => ({ ...t, qid: `q${++qidSeq}`, auto, ctx });
-const AUTOPLAY_KEY = 'zyx:autoplay';
+const AUTOPLAY_KEY = 'ryuu:autoplay';
 // Phiên nghe gần nhất (hàng đợi, bài đang phát, đang nghe tới giây nào, trộn/lặp) để mở lại app nghe tiếp
-const SESSION_KEY = 'zyx:session';
+const SESSION_KEY = 'ryuu:session';
 const SESSION_MAX = 300; // lưu tối đa 300 bài quanh bài đang phát
 type SavedSession = { queue: QueueItem[]; index: number; position: number; shuffle: boolean; repeat: Repeat };
 

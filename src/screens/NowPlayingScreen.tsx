@@ -113,7 +113,7 @@ const TITLE_SCALE = 0.72; // tên bài khi bay lên đầu (cạnh ảnh nhỏ) 
 const PLAY = 66; // đường kính nút phát
 const REPEAT_SIZE = ICON;
 
-// Nút lời bài hát: ba vạch (vạch cuối ngắn) + nốt nhạc móc đơn bên phải (theo mẫu Tyson gửi; trang thử "ZYX – Icon lời & hàng chờ").
+// Nút lời bài hát: ba vạch (vạch cuối ngắn) + nốt nhạc móc đơn bên phải (theo mẫu Tyson gửi; trang thử "Ryuu – Icon lời & hàng chờ").
 // Thân nốt + móc là MỘT nét liền (không ghép mảnh), đầu nốt tiếp xúc đúng mép thân
 const LYRICS_OPS: VectorOp[] = [
   { d: 'M2.5 5H12.5M2.5 8.6H12.5M2.5 12.2H8', stroke: 1.8, round: true },

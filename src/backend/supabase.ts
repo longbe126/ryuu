@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
-// Kết nối tới server Supabase của ZYX (project "zyx", Singapore).
+// Kết nối tới server Supabase của Ryuu (project "ryuu", Singapore).
 // URL và publishable key là thông tin CÔNG KHAI (đóng gói sẵn trong app, ai tải app cũng xem được):
 // dữ liệu được bảo vệ bằng quy tắc phân quyền (Row Level Security) trong database, không phải bằng việc giấu key.
 // TUYỆT ĐỐI không để secret key / service_role key ở đây.

@@ -1,5 +1,5 @@
 -- ============================================================
--- ZYX 008: Sao lưu thư viện theo tài khoản
+-- Ryuu 008: Sao lưu thư viện theo tài khoản
 -- Playlist, Liked Songs, album / playlist / nghệ sĩ đã lưu, lịch sử nghe (cho Recently played + Thống kê) và theme
 -- được app tự gửi lên đây khi có thay đổi. Cài lại app / đổi máy → đăng nhập là tự khôi phục.
 -- Mỗi tài khoản đúng 1 dòng, CHỈ chính chủ đọc / ghi được (không ai khác xem được, kể cả người dùng khác).

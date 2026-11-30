@@ -1,4 +1,4 @@
-// Báo lỗi tự động qua Sentry: app văng / lỗi JS được gửi về sentry.io (tổ chức zyx-sg) kèm dòng code gây lỗi.
+// Báo lỗi tự động qua Sentry: app văng / lỗi JS được gửi về sentry.io (tổ chức ryuu-sg) kèm dòng code gây lỗi.
 // DSN là địa chỉ công khai (chỉ dùng để GỬI lỗi lên), để trong code được. Chỉ bật ở bản thật, không bật lúc chạy dev.
 //
 // CHỈ BÁO LỖI, tắt hết phần đo hiệu năng: để tracesSampleRate = 0 vẫn bị Sentry coi là "bật đo hiệu năng"

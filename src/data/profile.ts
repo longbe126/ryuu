@@ -6,7 +6,7 @@ import { currentAccount } from './auth';
 
 // Hồ sơ RIÊNG của từng tài khoản (trước đây cả máy dùng chung một hồ sơ → 3 tài khoản cùng tên, cùng ảnh):
 //  - Khách: lưu trong máy như cũ
-//  - tài khoản ZYX / Google: lưu trên server (bảng profiles + kho ảnh "profiles"), máy chỉ giữ một bản sao để mở là hiện ngay.
+//  - tài khoản Ryuu / Google: lưu trên server (bảng profiles + kho ảnh "profiles"), máy chỉ giữ một bản sao để mở là hiện ngay.
 //    Đăng nhập tài khoản đó ở máy khác cũng thấy đúng tên, #tag, avatar, ảnh bìa
 export interface Profile {
   name: string;

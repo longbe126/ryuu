@@ -1,11 +1,11 @@
 ---
-name: zyx-theme-design
-description: Design and add a new color theme (bộ màu) with an animated background scene to the ZYX app — palette, Skia/SkSL shader sky or particle effect, studio preview, strings, performance rules. Use when creating, restyling or debugging a ZYX theme or ambient background effect.
+name: ryuu-theme-design
+description: Design and add a new color theme (bộ màu) with an animated background scene to the Ryuu app — palette, Skia/SkSL shader sky or particle effect, studio preview, strings, performance rules. Use when creating, restyling or debugging a Ryuu theme or ambient background effect.
 ---
 
-# ZYX theme design
+# Ryuu theme design
 
-How a ZYX theme is built, so every new theme follows the same standard. Read this before touching `src/theme/`.
+How a Ryuu theme is built, so every new theme follows the same standard. Read this before touching `src/theme/`.
 
 ## 1. Where a theme lives (checklist — miss one and the theme is half-wired)
 

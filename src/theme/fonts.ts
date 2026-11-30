@@ -6,9 +6,9 @@ import { useTheme } from './ThemeProvider';
 // Display font for Pop titles: Archivo Black weight (900) at width 118, made as one static file from the
 // Google Fonts variable font (SIL OFL 1.1, licence in assets/fonts/OFL-Archivo.txt). Has Vietnamese.
 // Loaded once at startup without blocking; until it is ready titles use the system font.
-export const DISPLAY_FONT = 'ZyxDisplay';
+export const DISPLAY_FONT = 'RyuuDisplay';
 // Same family at width 62 (condensed), weight 900: poster headlines on the welcome screens (27/11)
-export const CONDENSED_FONT = 'ZyxCondensed';
+export const CONDENSED_FONT = 'RyuuCondensed';
 
 let ready = false;
 const waiting = new Set<() => void>();
@@ -16,8 +16,8 @@ const waiting = new Set<() => void>();
 export function loadFonts() {
   if (ready) return;
   Font.loadAsync({
-    [DISPLAY_FONT]: require('../../assets/fonts/ZyxDisplay.ttf'),
-    [CONDENSED_FONT]: require('../../assets/fonts/ZyxCondensed.ttf'),
+    [DISPLAY_FONT]: require('../../assets/fonts/RyuuDisplay.ttf'),
+    [CONDENSED_FONT]: require('../../assets/fonts/RyuuCondensed.ttf'),
   })
     .then(() => {
       ready = true;

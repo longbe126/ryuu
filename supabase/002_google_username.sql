@@ -1,12 +1,12 @@
 -- ============================================================
--- ZYX 002: đăng nhập Google (chọn username lần đầu) + tên hiển thị
+-- Ryuu 002: đăng nhập Google (chọn username lần đầu) + tên hiển thị
 -- Dán vào Supabase → SQL Editor → Run (chạy 1 lần, SAU file 001)
 -- ============================================================
 
 -- Tài khoản Google lúc mới tạo chưa có username (người dùng chọn ngay sau đó)
 alter table public.profiles alter column username drop not null;
 
--- Tạo hồ sơ khi đăng ký: tài khoản ZYX có sẵn username; tài khoản Google thì để trống, lấy tên Google làm tên hiển thị
+-- Tạo hồ sơ khi đăng ký: tài khoản Ryuu có sẵn username; tài khoản Google thì để trống, lấy tên Google làm tên hiển thị
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin

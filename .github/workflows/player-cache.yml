@@ -46,7 +46,7 @@ jobs:
           else
             git worktree add --orphan -b player-cache /tmp/pc
             cd /tmp/pc
-            printf 'Ready-made YouTube players for the ZYX app, built by .github/workflows/player-cache.yml on main.\n' > README.md
+            printf 'Ready-made YouTube players for the Ryuu app, built by .github/workflows/player-cache.yml on main.\n' > README.md
           fi
           cp -R /tmp/out/. .
           # keep the 20 newest players per library version

@@ -35,10 +35,10 @@ export function deviceInfo(): Promise<DeviceInfo> {
 }
 
 export function deviceId(): string {
-  let id = kvGet<string>('zyx.deviceId');
+  let id = kvGet<string>('ryuu.deviceId');
   if (!id) {
     id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
-    kvSet('zyx.deviceId', id);
+    kvSet('ryuu.deviceId', id);
   }
   return id;
 }
@@ -46,7 +46,7 @@ export function deviceId(): string {
 export async function dayText(day: string, lines?: LogLine[]): Promise<string> {
   const info = await deviceInfo();
   const body = logToText(lines ?? getDayLines(day));
-  const head = `ZYX log · ${day}\nDevice: ${info.model} · ${info.os} · ZYX ${info.appVersion} · update ${info.updateId.slice(0, 8)}\n\n`;
+  const head = `Ryuu log · ${day}\nDevice: ${info.model} · ${info.os} · Ryuu ${info.appVersion} · update ${info.updateId.slice(0, 8)}\n\n`;
   return scrubLog(head + body);
 }
 
@@ -61,7 +61,7 @@ export async function sendDayFile(day: string, lines?: LogLine[]) {
   if (Platform.OS !== 'ios') return void Share.share({ message: text }).catch(() => {});
   try {
     const { File, Paths } = require('expo-file-system') as typeof import('expo-file-system');
-    const f = new File(Paths.cache, `zyx-log-${day}.txt`);
+    const f = new File(Paths.cache, `ryuu-log-${day}.txt`);
     if (f.exists) f.delete();
     f.create();
     f.write(text);

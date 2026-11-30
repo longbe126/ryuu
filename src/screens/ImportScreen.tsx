@@ -1,4 +1,4 @@
-// Import from Spotify or YouTube Music: paste a public playlist / album link, ZYX looks up every song and
+// Import from Spotify or YouTube Music: paste a public playlist / album link, Ryuu looks up every song and
 // builds a new playlist in the same order.
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Keyboard, Pressable, ScrollView, Text, TextInput, View } from 'react-native';

@@ -4,7 +4,7 @@ import { log } from './applog';
 
 // ---------------------------------------------------------------------------
 // Đăng nhập, dùng server Supabase thật:
-//  - tài khoản ZYX = tài khoản Supabase Auth (Gmail + mật khẩu), kèm username riêng không trùng (bảng profiles)
+//  - tài khoản Ryuu = tài khoản Supabase Auth (Gmail + mật khẩu), kèm username riêng không trùng (bảng profiles)
 //  - đăng nhập bằng USERNAME: hỏi server "username này + mật khẩu này đúng không" (hàm login_email),
 //    đúng thì server trả về Gmail để đăng nhập. Server không bao giờ trả Gmail của người khác khi sai mật khẩu
 //  - tạo tài khoản: server gửi MÃ 6 SỐ về Gmail (kèm lời chào mừng), nhập đúng mã mới tạo xong → Gmail chắc chắn có thật
@@ -151,8 +151,8 @@ export async function resendCode(email: string): Promise<'ok' | 'tooSoon' | Auth
   }
 }
 
-// ---- Đăng nhập Google: mở trang Google trong trình duyệt của app, đăng nhập xong Google gọi ngược về app (zyx://auth-callback)
-export const OAUTH_REDIRECT = 'zyx://auth-callback';
+// ---- Đăng nhập Google: mở trang Google trong trình duyệt của app, đăng nhập xong Google gọi ngược về app (ryuu://auth-callback)
+export const OAUTH_REDIRECT = 'ryuu://auth-callback';
 
 // 'pickUsername': đăng nhập Google lần đầu, cần chọn username (chooseUsername)
 export async function signInWithGoogle(): Promise<'ok' | 'pickUsername' | 'cancelled' | AuthError> {

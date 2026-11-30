@@ -21,7 +21,7 @@ export function DockSettingsScreen() {
           <Row
             first
             title={t('settings.dockMode')}
-            right={<Seg options={['apple', 'zyx', 'bar'] as const} value={theme.dock.mode} onSelect={setDockMode} labels={{ bar: t('settings.dockBar'), apple: 'Apple', zyx: 'ZYX' }} />}
+            right={<Seg options={['apple', 'ryuu', 'bar'] as const} value={theme.dock.mode} onSelect={setDockMode} labels={{ bar: t('settings.dockBar'), apple: 'Apple', ryuu: 'Ryuu' }} />}
           />
           <Row title={t('settings.dockLabels')} right={<Toggle value={theme.dock.labels} onChange={setDockLabels} />} />
           {theme.dock.mode === 'bar' && <Row title={t('settings.merge')} right={<Toggle value={theme.miniPlayer.merged} onChange={setMerged} />} />}

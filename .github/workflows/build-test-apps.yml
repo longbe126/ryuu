@@ -9,16 +9,16 @@
 #
 # BẢN ỔN ĐỊNH cho người dùng (từ v1.1.0): commit có chữ [release] (trên nhánh main) →
 #  - build APK + IPA với kênh cập nhật "production" (người dùng KHÔNG nhận các bản [update] thử nghiệm)
-#  - tạo Release chính thức "ZYX v<version>" (không phải pre-release, đánh dấu Latest), tag v<version>
+#  - tạo Release chính thức "Ryuu v<version>" (không phải pre-release, đánh dấu Latest), tag v<version>
 #  - đẩy luôn bản JS đó lên kênh production (app ổn định đã cài sẽ tự cập nhật)
 #
-# BETA app ("ZYX Beta", installs next to the stable app): on the `beta` branch, [build] builds the beta
+# BETA app ("Ryuu Beta", installs next to the stable app): on the `beta` branch, [build] builds the beta
 #  variant (scripts/ci/beta-variant.js) and only uploads the APK/IPA as workflow artifacts — no GitHub Release;
 #  [update] pushes the JS to the "beta" channel.
 #
 # HOTFIX for stable users: a commit containing [hotfix] (on main) only pushes the new JS to the "production" channel
 #  (no new build, no new Release) — stable installs pick it up after closing and reopening the app.
-#  APK (cả bản thử lẫn bản ổn định) ký bằng khoá riêng của ZYX nếu có secret ANDROID_KEYSTORE_BASE64 (scripts/ci/android-signing.js)
+#  APK (cả bản thử lẫn bản ổn định) ký bằng khoá riêng của Ryuu nếu có secret ANDROID_KEYSTORE_BASE64 (scripts/ci/android-signing.js)
 name: Build test apps
 
 on:
@@ -46,11 +46,11 @@ jobs:
       - name: Kênh cập nhật
         if: contains(github.event.head_commit.message, '[release]')
         run: node scripts/ci/set-channel.js production
-      - name: ZYX Beta variant
+      - name: Ryuu Beta variant
         if: github.ref_name == 'beta'
         run: node scripts/ci/beta-variant.js
       - run: npx expo prebuild --platform android --no-install
-      - name: Ký bằng khoá riêng của ZYX
+      - name: Ký bằng khoá riêng của Ryuu
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: node scripts/ci/android-signing.js
@@ -67,11 +67,11 @@ jobs:
         # Tắt R8 (thu gọn / làm rối mã Java): bản Expo hiện tại bật sẵn nhưng R8 xoá nhầm một hàm của expo-modules
         # → expo-sqlite không nạp được → app văng ngay khi mở ("Cannot find native module 'ExpoSQLite'")
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 -Pandroid.enableMinifyInReleaseBuilds=false --no-daemon
-      - run: mv android/app/build/outputs/apk/release/app-release.apk Zyx.apk
+      - run: mv android/app/build/outputs/apk/release/app-release.apk Ryuu.apk
       - uses: actions/upload-artifact@v5
         with:
-          name: Zyx-android
-          path: Zyx.apk
+          name: Ryuu-android
+          path: Ryuu.apk
 
   ios:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[build]') || contains(github.event.head_commit.message, '[release]')
@@ -90,7 +90,7 @@ jobs:
       - name: Kênh cập nhật
         if: contains(github.event.head_commit.message, '[release]')
         run: node scripts/ci/set-channel.js production
-      - name: ZYX Beta variant
+      - name: Ryuu Beta variant
         if: github.ref_name == 'beta'
         run: node scripts/ci/beta-variant.js
       - run: npx expo prebuild --platform ios
@@ -101,10 +101,10 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild -version
-          # project name follows the app name ("Zyx", or "ZYXBeta" for the beta variant)
+          # project name follows the app name ("Ryuu", or "RyuuBeta" for the beta variant)
           WS=$(ls -d ios/*.xcworkspace | head -n 1); SCHEME=$(basename "$WS" .xcworkspace); echo "workspace $WS · scheme $SCHEME"
           xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
-            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath build/Zyx.xcarchive archive \
+            -sdk iphoneos -destination 'generic/platform=iOS' -archivePath build/Ryuu.xcarchive archive \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" > xcodebuild.log 2>&1 \
             || { echo "=== CÁC DÒNG LỖI ==="; grep -nE "error:|\*\* ARCHIVE FAILED|fatal" xcodebuild.log | head -n 60; echo "=== 80 DÒNG CUỐI ==="; tail -n 80 xcodebuild.log; exit 1; }
       - name: Lưu log build iOS (để xem lỗi)
@@ -117,12 +117,12 @@ jobs:
       - name: Đóng gói IPA
         run: |
           mkdir -p Payload
-          cp -R build/Zyx.xcarchive/Products/Applications/*.app Payload/
-          zip -qry Zyx-unsigned.ipa Payload
+          cp -R build/Ryuu.xcarchive/Products/Applications/*.app Payload/
+          zip -qry Ryuu-unsigned.ipa Payload
       - uses: actions/upload-artifact@v5
         with:
-          name: Zyx-ios
-          path: Zyx-unsigned.ipa
+          name: Ryuu-ios
+          path: Ryuu-unsigned.ipa
 
   # Gom 2 file vào một bản Release (trang chính repo -> Releases ở cột phải): tải thẳng, không bị nén zip
   release:
@@ -147,24 +147,24 @@ jobs:
         run: |
           VER=$(node -p "require('./src/app.json').expo.version")
           NOTES=src/RELEASE_NOTES.md
-          [ -f "$NOTES" ] || { echo "ZYX v$VER" > notes.md; NOTES=notes.md; }
-          gh release create "v$VER" out/Zyx.apk out/Zyx-unsigned.ipa \
+          [ -f "$NOTES" ] || { echo "Ryuu v$VER" > notes.md; NOTES=notes.md; }
+          gh release create "v$VER" out/Ryuu.apk out/Ryuu-unsigned.ipa \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
-            --title "ZYX v$VER" --notes-file "$NOTES"
+            --title "Ryuu v$VER" --notes-file "$NOTES"
       - name: Tạo Release
         if: ${{ !contains(github.event.head_commit.message, '[release]') }}
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: test-build-${{ github.run_number }}
         run: |
-          gh release create "$TAG" out/Zyx.apk out/Zyx-unsigned.ipa \
+          gh release create "$TAG" out/Ryuu.apk out/Ryuu-unsigned.ipa \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "Zyx test build ${{ github.run_number }}" \
+            --title "Ryuu test build ${{ github.run_number }}" \
             --notes "Bản build thử nghiệm từ nhánh \`$GITHUB_REF_NAME\` (commit $GITHUB_SHA).
-          - Android: tải \`Zyx.apk\` rồi cài thẳng lên máy.
-          - iPhone: tải \`Zyx-unsigned.ipa\`, ký và cài bằng ESign / Sideloadly."
+          - Android: tải \`Ryuu.apk\` rồi cài thẳng lên máy.
+          - iPhone: tải \`Ryuu-unsigned.ipa\`, ký và cài bằng ESign / Sideloadly."
 
-  # ZYX Beta: one rolling pre-release "ZYX Beta" (tag beta-latest), replaced by every beta [build],
+  # Ryuu Beta: one rolling pre-release "Ryuu Beta" (tag beta-latest), replaced by every beta [build],
   # so the Releases page only ever shows a single beta entry next to the stable releases.
   beta-release:
     needs: [android, ios]
@@ -177,20 +177,20 @@ jobs:
         with:
           path: out
           merge-multiple: true
-      - name: Replace the "ZYX Beta" pre-release
+      - name: Replace the "Ryuu Beta" pre-release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mv out/Zyx.apk out/ZYX-Beta.apk
-          mv out/Zyx-unsigned.ipa out/ZYX-Beta-unsigned.ipa
+          mv out/Ryuu.apk out/Ryuu-Beta.apk
+          mv out/Ryuu-unsigned.ipa out/Ryuu-Beta-unsigned.ipa
           gh release delete beta-latest --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
-          gh release create beta-latest out/ZYX-Beta.apk out/ZYX-Beta-unsigned.ipa \
+          gh release create beta-latest out/Ryuu-Beta.apk out/Ryuu-Beta-unsigned.ipa \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false \
-            --title "ZYX Beta (build ${{ github.run_number }})" \
+            --title "Ryuu Beta (build ${{ github.run_number }})" \
             --notes "Beta build ${{ github.run_number }} from the \`beta\` branch (commit $GITHUB_SHA).
-          ZYX Beta installs next to the stable app — it does not replace it.
-          - Android: download \`ZYX-Beta.apk\` and install.
-          - iPhone: download \`ZYX-Beta-unsigned.ipa\` and sign it with ESign / Sideloadly / AltStore."
+          Ryuu Beta installs next to the stable app — it does not replace it.
+          - Android: download \`Ryuu-Beta.apk\` and install.
+          - iPhone: download \`Ryuu-Beta-unsigned.ipa\` and sign it with ESign / Sideloadly / AltStore."
 
   # Cập nhật qua mạng (EAS Update): app đã cài tự tải bản mới, không cần cài lại.
   # Chỉ dùng được cho thay đổi JS / ảnh. Thêm thư viện native, đổi icon, tên app, quyền... thì phải [build] lại
@@ -205,7 +205,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: ZYX Beta variant
+      - name: Ryuu Beta variant
         if: github.ref_name == 'beta'
         run: node scripts/ci/beta-variant.js
       # [hotfix] / [critical] updates ask the user to restart right away; every other update applies quietly on next launch
@@ -248,7 +248,7 @@ jobs:
       - uses: actions/download-artifact@v5
         if: needs.android.result == 'success'
         with:
-          name: Zyx-android
+          name: Ryuu-android
           path: apk
       - name: Lấy APK của bản Release mới nhất
         if: needs.android.result != 'success'
@@ -256,7 +256,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1 --json tagName -q '.[0].tagName')
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern Zyx.apk --dir apk
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern Ryuu.apk --dir apk
       - name: Bật KVM cho máy ảo
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -285,7 +285,7 @@ jobs:
         run: |
           cd ui-out || exit 0
           git init -q -b ui-check
-          git config user.name "zyx-ui-check"
+          git config user.name "ryuu-ui-check"
           git config user.email "actions@github.com"
           echo "commit ${GITHUB_SHA} · run ${GITHUB_RUN_ID}" > RUN.txt
           git add -A

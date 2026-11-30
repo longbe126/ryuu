@@ -19,7 +19,7 @@ function Busy() {
       <LinearGradient colors={['#ff4d6d', '#ffd166', '#06d6a0', '#118ab2', '#7b2ff7']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
       {[0, 1, 2, 3, 4, 5].map((i) => (
         <Text key={i} style={[styles.busyText, { top: 4 + i * 17 }]} numberOfLines={1}>
-          ZYX glass lab · vinyl · smoke · lyrics · ZYX glass lab · vinyl
+          Ryuu glass lab · vinyl · smoke · lyrics · Ryuu glass lab · vinyl
         </Text>
       ))}
     </View>

@@ -3,7 +3,7 @@
 // the first ~100 tracks. Longer playlists are read through the web player's own route (pathfinder, below) with the
 // anonymous token the embed page carries, then api.spotify.com as a fallback; if Spotify refuses both, the import keeps
 // what it got and says how many were left out.
-// Each Spotify track is then looked up by title + artist in ZYX's own catalogue and the closest version is kept.
+// Each Spotify track is then looked up by title + artist in Ryuu's own catalogue and the closest version is kept.
 import { log } from '../data/applog';
 import { kvGet, kvSet } from '../data/db';
 import type { Track } from '../data/mock';
@@ -143,9 +143,9 @@ async function fetchRest(kind: SpotifyKind, id: string, token: string, from: num
 // week; Metrolist's values are the fallback. Every step is logged.
 const PF_URL = 'https://api-partner.spotify.com/pathfinder/v2/query';
 const PF_PAGE = 50;
-const INFO_KEY = 'zyx.spotifyWebInfo';
-const CTOK_KEY = 'zyx.spotifyClientToken';
-const OP_KEY = 'zyx.spotifyPathfinderOp';
+const INFO_KEY = 'ryuu.spotifyWebInfo';
+const CTOK_KEY = 'ryuu.spotifyClientToken';
+const OP_KEY = 'ryuu.spotifyPathfinderOp';
 const INFO_TTL = 7 * 24 * 3600 * 1000;
 const FALLBACK = {
   clientId: 'd8a5ed958d274c2e8ee717e6a4b0971d',
@@ -335,7 +335,7 @@ async function fetchByPathfinder(id: string, token: string): Promise<{ tracks: S
 }
 
 // Lists read in the last 24 hours: importing the same playlist again doesn't ask Spotify again (29/11)
-const CACHE_KEY = 'zyx.spotifyLists';
+const CACHE_KEY = 'ryuu.spotifyLists';
 const CACHE_TTL = 24 * 3600 * 1000;
 type Cached = { at: number; list: SpotifyList };
 function cachedList(kind: SpotifyKind, id: string): SpotifyList | null {

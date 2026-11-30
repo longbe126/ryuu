@@ -7,7 +7,7 @@ import { LogScreen } from './src/screens/LogScreen';
 import { StatsScreen } from './src/screens/StatsScreen';
 import { AppleDock } from './src/components/AppleDock';
 import { AppleDockLand } from './src/components/AppleDockLand';
-import { ZyxDock } from './src/components/ZyxDock';
+import { RyuuDock } from './src/components/RyuuDock';
 import { OfflineBanner } from './src/components/OfflineBanner';
 import { ActivityIndicator, Animated, Platform, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -400,17 +400,17 @@ function Root() {
         <BackdropBlur />
         <OfflineBanner />
         {/* Dock Apple Music có mini player riêng (viên thuốc) → không dựng bong bóng mini player */}
-        {!(theme.dock.mode === 'apple' || theme.dock.mode === 'zyx') && <MiniPlayer hidden={tab === 'player' || playerUp} onOpen={() => setTab('player')} />}
+        {!(theme.dock.mode === 'apple' || theme.dock.mode === 'ryuu') && <MiniPlayer hidden={tab === 'player' || playerUp} onOpen={() => setTab('player')} />}
           {/* Dock: kiểu Apple Music hoặc dạng thanh (kéo đổi chỗ được) — Cài đặt → Kiểu dock */}
           {theme.dock.mode === 'apple' && !landscape ? (
             <AppleDock active={tab} onChange={go} onOpenPlayer={() => setTab('player')} hidden={tab === 'player' || playerUp} />
           ) : theme.dock.mode === 'apple' ? (
             // xoay ngang: dock dọc bên phải, nút tìm kiếm góc dưới phải, mini player viên thuốc giữa đáy
             <AppleDockLand active={tab} onChange={go} onOpenPlayer={() => setTab('player')} hidden={tab === 'player' || playerUp} />
-          ) : theme.dock.mode === 'zyx' && !landscape ? (
-            <ZyxDock active={tab} onChange={go} onOpenPlayer={() => setTab('player')} hidden={tab === 'player' || playerUp} />
-          ) : theme.dock.mode === 'zyx' ? (
-            // xoay ngang: cùng bố cục với Apple Music, góc vuông vức của ZYX
+          ) : theme.dock.mode === 'ryuu' && !landscape ? (
+            <RyuuDock active={tab} onChange={go} onOpenPlayer={() => setTab('player')} hidden={tab === 'player' || playerUp} />
+          ) : theme.dock.mode === 'ryuu' ? (
+            // xoay ngang: cùng bố cục với Apple Music, góc vuông vức của Ryuu
             <AppleDockLand square active={tab} onChange={go} onOpenPlayer={() => setTab('player')} hidden={tab === 'player' || playerUp} />
           ) : (
             <FloatingDock active={tab} onChange={go} hidden={tab === 'player'} />
@@ -522,7 +522,7 @@ function Boot({ children }: { children: React.ReactNode }) {
   if (!ready) {
     return (
       <View style={{ flex: 1, backgroundColor: theme.background.color, alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: theme.colors.text, fontSize: 44, fontWeight: '900', letterSpacing: 6 }}>ZYX</Text>
+        <Text style={{ color: theme.colors.text, fontSize: 44, fontWeight: '900', letterSpacing: 6 }}>Ryuu</Text>
         <ActivityIndicator color={theme.colors.textSecondary} style={{ marginTop: 18 }} />
       </View>
     );
@@ -549,7 +549,7 @@ export default function App() {
               <Boot>
                 {/* Tự kiểm tra và tải bản cập nhật (không cần cài lại app) */}
                 <AppUpdater />
-                {/* Chưa đăng nhập: màn đăng nhập (Khách / Tài khoản ZYX / Google) */}
+                {/* Chưa đăng nhập: màn đăng nhập (Khách / Tài khoản Ryuu / Google) */}
                 <AuthGate>
                   <ThemeTransition>
                     <Root />

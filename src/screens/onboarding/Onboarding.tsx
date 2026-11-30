@@ -15,8 +15,8 @@ import { InsideStep } from './InsideStep';
 import { LookChoice, LookStep } from './LookStep';
 import { NeedleStep } from './NeedleStep';
 
-export const ONBOARDED_KEY = 'zyx.onboarded';
-export const FAV_GENRES_KEY = 'zyx.favGenres';
+export const ONBOARDED_KEY = 'ryuu.onboarded';
+export const FAV_GENRES_KEY = 'ryuu.favGenres';
 
 // Full-screen lilac frame shared with the sign-in screen: safe areas, a centred column on wide screens
 export function WelcomeFrame({ children }: { children: React.ReactNode }) {

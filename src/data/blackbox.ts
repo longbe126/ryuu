@@ -18,7 +18,7 @@ const THROTTLE_MS = 5 * 60 * 1000;
 const lastSent = new Map<string, number>();
 // Warning-level reports: one per reason per day on each phone. Crashes and fatal JS errors are always sent
 const DAILY = new Set(['memory', 'freeze', 'killed']);
-const DAILY_KEY = 'zyx.blackboxDay';
+const DAILY_KEY = 'ryuu.blackboxDay';
 
 function sentToday(reason: string): boolean {
   if (!DAILY.has(reason)) return false;
@@ -47,10 +47,10 @@ function send(reason: string, title: string, lines: LogLine[], level: Sentry.Sev
     Sentry.withScope((scope) => {
       scope.setTag('blackbox', reason);
       // One Sentry issue per kind of report (the title carries the details, which used to split them into many)
-      scope.setFingerprint(['zyx-blackbox', reason]);
+      scope.setFingerprint(['ryuu-blackbox', reason]);
       scope.setExtra('log_lines', lines.length);
-      scope.addAttachment({ filename: `zyx-log-${reason}.txt`, data: text, contentType: 'text/plain' });
-      Sentry.captureMessage(`ZYX log · ${title}`, level);
+      scope.addAttachment({ filename: `ryuu-log-${reason}.txt`, data: text, contentType: 'text/plain' });
+      Sentry.captureMessage(`Ryuu log · ${title}`, level);
     });
   } catch {}
 }

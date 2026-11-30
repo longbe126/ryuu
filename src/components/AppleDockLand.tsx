@@ -4,7 +4,7 @@
 //  - mini player dạng viên thuốc cỡ vừa nằm chính giữa phía dưới màn hình; chạm = player nở ra từ chính viên đó
 //  - mở player: dock + nút tìm kiếm trượt ra mép phải, viên mini player mờ đi (giống bản dọc)
 // Không có kính lúp và không thu nhỏ khi cuộn như bản dọc
-// Dock ZYX lúc ngang dùng chung bố cục này (Tyson 21/11), chỉ đổi sang góc bo vuông vức của ZYX (`square`)
+// Dock Ryuu lúc ngang dùng chung bố cục này (Tyson 21/11), chỉ đổi sang góc bo vuông vức của Ryuu (`square`)
 import React, { useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { interpolate, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
@@ -21,7 +21,7 @@ import { playerOrigin, playerProgress, prewarmPlayer } from './PlayerTransition'
 import { AM, amBottom, Cell } from './AppleDock';
 import { DOCK_THICKNESS } from './layout';
 import { hapticTick } from './haptics';
-import { ZX } from './ZyxDock';
+import { ZX } from './RyuuDock';
 
 type Tab = Exclude<TabId, 'player'>;
 const SNAP = { stiffness: 420, damping: 32, mass: 1 };
@@ -96,7 +96,7 @@ export function AppleDockLand({ active, onChange, onOpenPlayer, hidden, square }
     });
   };
   const miniW = Math.min(MINI_W, W * 0.42);
-  // góc bo: Apple = viên thuốc / tròn; ZYX = góc vuông vức (ZX.R của dock ZYX dọc)
+  // góc bo: Apple = viên thuốc / tròn; Ryuu = góc vuông vức (ZX.R của dock Ryuu dọc)
   const colR = square ? ZX.R : COL / 2;
   const miniR = square ? ZX.R - 6 : AM.MH / 2;
   const pillR = square ? ZX.R - PAD : 999;

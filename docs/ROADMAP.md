@@ -1,6 +1,6 @@
-# ZYX roadmap (beta)
+# Ryuu roadmap (beta)
 
-Working notes for what's next. Agreed items are done one at a time on the `beta` branch, tested in ZYX Beta, then batched into the weekly stable update.
+Working notes for what's next. Agreed items are done one at a time on the `beta` branch, tested in Ryuu Beta, then batched into the weekly stable update.
 
 ## Release rules (agreed 24/11)
 - Stable gets about **one update a week**. Updates download quietly and apply the next time the app opens.
@@ -43,21 +43,21 @@ Tyson shared 4 reference shots (25/11, from TikTok @webdesign.ui; not stored in 
 - **Tennis app (deep blue):** big two-line headline over a hero image, a row of two stat chips, a stats card with a smooth line chart, list rows with a round play button, a thin weekly progress bar.
 - **Cycle app (soft pink):** one-colour palette from light to dark, Day / Month switch, a bar chart with the selected day highlighted, insight rows with tiny sparklines, an image card with a short call to action.
 
-How that could map onto ZYX Home (to confirm on Friday):
+How that could map onto Ryuu Home (to confirm on Friday):
 - **Hero:** the current song's cover as a tinted full-bleed backdrop (we already compute 4 colours from the cover), greeting + avatar, and one big number such as minutes listened this week.
 - **Chips:** moods / genres / "Downloaded" as round chips.
 - **Carousels:** Recently played, Your mixes, New for you as photo cards with a frosted label.
-- **Listening card:** this week's listening as a bar chart (Day / Week switch), today highlighted; doubles as a teaser for ZYX Wrapped.
+- **Listening card:** this week's listening as a bar chart (Day / Week switch), today highlighted; doubles as a teaser for Ryuu Wrapped.
 - **Rows:** quick picks as list rows with a round play button.
 - Colours follow the user's theme, so every theme gets its own version of this look.
 
 Friday plan:
 1. Look at the current Home code and data (what each section shows, what stats we have).
 2. Make 2–3 mockups in Claude Design for Tyson to pick from (no code yet).
-3. Build the chosen one on beta, a section at a time, and test it in ZYX Beta.
+3. Build the chosen one on beta, a section at a time, and test it in Ryuu Beta.
 4. Keep the memory plan in mind: images at display size, few blur layers, no extra always-running animations.
 
-### ZYX Wrapped (year in review, like Spotify Wrapped)
+### Ryuu Wrapped (year in review, like Spotify Wrapped)
 - Asked for by a user on Discord.
 - Story-style screens from the listening history: minutes listened, top songs / artists, most-replayed song, plus a shareable image.
 - Check first what the play history stores (e.g. real time listened). New users this year will have a thin recap.

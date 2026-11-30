@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 import { kvGet, kvSet } from './db';
 
-const KEY = 'zyx.crashReports';
+const KEY = 'ryuu.crashReports';
 const subs = new Set<() => void>();
 let cached: boolean | null = null;
 

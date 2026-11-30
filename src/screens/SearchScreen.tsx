@@ -128,7 +128,7 @@ function warmUp() {
 
 export function SearchScreen() {
   const df = useDisplayFont();
-  // dock ZYX: chạm thanh "Search" → sang đây và bật bàn phím
+  // dock Ryuu: chạm thanh "Search" → sang đây và bật bàn phím
   const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   useEffect(() => onSearchFocusRequest(() => inputRef.current?.focus()), []);
   // dock Apple Music: cuộn xuống thì thu dock, cuộn lên thì mở lại

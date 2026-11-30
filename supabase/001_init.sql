@@ -1,5 +1,5 @@
 -- ============================================================
--- ZYX: hồ sơ (username không trùng), đăng nhập bằng username, bài đăng
+-- Ryuu: hồ sơ (username không trùng), đăng nhập bằng username, bài đăng
 -- Dán toàn bộ vào Supabase → SQL Editor → bấm Run (chạy 1 lần)
 -- ============================================================
 

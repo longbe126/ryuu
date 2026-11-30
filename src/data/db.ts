@@ -14,7 +14,7 @@ import type { Track } from './mock';
 // ---------------------------------------------------------------------------
 
 // Đang phát từ đâu: dùng cho mục Recent ("vừa nghe playlist X")
-export type ContextKind = 'playlist' | 'album' | 'liked' | 'local' | 'chart' | 'mix' | 'search' | 'artist' | 'shared'; // shared: playlist công khai của người dùng ZYX
+export type ContextKind = 'playlist' | 'album' | 'liked' | 'local' | 'chart' | 'mix' | 'search' | 'artist' | 'shared'; // shared: playlist công khai của người dùng Ryuu
 export interface PlayContext {
   kind: ContextKind;
   id: string; // id playlist/album trên YouTube, id playlist trong máy, hoặc id bài gốc của mix
@@ -46,7 +46,7 @@ function open(): DB | null {
   if (!enabled) return null;
   if (db) return db;
   const SQLite = require('expo-sqlite') as typeof import('expo-sqlite');
-  db = SQLite.openDatabaseSync('zyx.db');
+  db = SQLite.openDatabaseSync('ryuu.db');
   db.execSync(`
     PRAGMA journal_mode = WAL;
     CREATE TABLE IF NOT EXISTS tracks (

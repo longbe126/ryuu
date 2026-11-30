@@ -1,5 +1,5 @@
 -- ============================================================
--- ZYX 006: Đăng lại (kiểu Threads) + Playlist công khai (tab Share trong hồ sơ)
+-- Ryuu 006: Đăng lại (kiểu Threads) + Playlist công khai (tab Share trong hồ sơ)
 -- Dán vào Supabase → SQL Editor → Run (SAU file 005; chạy lại nhiều lần cũng không sao)
 -- ============================================================
 

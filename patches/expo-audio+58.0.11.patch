@@ -24,7 +24,7 @@ index 18203a3..0a650f6 100644
      }
    }
  
-+  // ZYX patch (expo/expo#52192, same approach as PR #52193): Kotlin `by` delegation does not forward
++  // Ryuu patch (expo/expo#52192, same approach as PR #52193): Kotlin `by` delegation does not forward
 +  // Java default interface methods, and every Player.Listener method is a default method. Without
 +  // explicit forwarding the MediaSession never sees onTimelineChanged / onMediaItemTransition, so an
 +  // AudioPlaylist that grows after setActiveForLockScreen() crashes with "Invalid PlayerInfo update".

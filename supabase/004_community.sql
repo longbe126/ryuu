@@ -1,5 +1,5 @@
 -- ============================================================
--- ZYX 004: cộng đồng — theo dõi, thích, bình luận, bảng tin, tìm người dùng
+-- Ryuu 004: cộng đồng — theo dõi, thích, bình luận, bảng tin, tìm người dùng
 -- Dán vào Supabase → SQL Editor → Run (SAU file 003; chạy lại nhiều lần cũng không sao)
 -- ============================================================
 

@@ -1,5 +1,5 @@
-// CI: ký APK bằng khoá riêng của ZYX (thay cho khoá debug công khai có sẵn trong mẫu Expo).
-// Chạy SAU `expo prebuild --platform android`. Cần 4 GitHub Secrets (xem zyx-android-signing.txt Tyson giữ):
+// CI: ký APK bằng khoá riêng của Ryuu (thay cho khoá debug công khai có sẵn trong mẫu Expo).
+// Chạy SAU `expo prebuild --platform android`. Cần 4 GitHub Secrets (xem ryuu-android-signing.txt Tyson giữ):
 //   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 // Thiếu secret thì giữ nguyên khoá debug (bản thử vẫn build được) và in cảnh báo.
 // Bản thử và bản ổn định dùng CHUNG khoá này → người dùng cài đè bản mới lên bản cũ được, không mất dữ liệu.
@@ -12,7 +12,7 @@ if (!b64) {
   process.exit(0);
 }
 const app = path.join('android', 'app');
-fs.writeFileSync(path.join(app, 'zyx-release.jks'), Buffer.from(b64, 'base64'));
+fs.writeFileSync(path.join(app, 'ryuu-release.jks'), Buffer.from(b64, 'base64'));
 
 const gradleFile = path.join(app, 'build.gradle');
 let g = fs.readFileSync(gradleFile, 'utf8');
@@ -20,7 +20,7 @@ let g = fs.readFileSync(gradleFile, 'utf8');
 // 1. Thêm cấu hình ký "release" vào khối signingConfigs (đọc mật khẩu từ biến môi trường lúc build)
 const cfg = `
         release {
-            storeFile file('zyx-release.jks')
+            storeFile file('ryuu-release.jks')
             storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
             keyAlias System.getenv('ANDROID_KEY_ALIAS')
             keyPassword System.getenv('ANDROID_KEY_PASSWORD')
@@ -36,4 +36,4 @@ if (bt < 0 || rel < 0 || use < 0) throw new Error('build.gradle: không thấy s
 g = g.slice(0, use) + 'signingConfig signingConfigs.release' + g.slice(use + 'signingConfig signingConfigs.debug'.length);
 
 fs.writeFileSync(gradleFile, g);
-console.log('Đã cấu hình ký APK bằng khoá riêng của ZYX');
+console.log('Đã cấu hình ký APK bằng khoá riêng của Ryuu');

@@ -210,7 +210,7 @@ export function log(tag: LogTag, msg: string) {
     if (ms >= 2000) blackBox()?.blackBoxSnapshot('freeze', msg);
   }
   // Chép ra nhật ký hệ thống (Android: logcat) để máy kiểm tra tự động trên GitHub đọc được
-  if (tag !== 'music' && tag !== 'fx') console.log(`[zyx][${tag}] ${msg}`);
+  if (tag !== 'music' && tag !== 'fx') console.log(`[ryuu][${tag}] ${msg}`);
 }
 
 export function clearLog() {

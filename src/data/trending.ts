@@ -1,7 +1,7 @@
 import type { Track } from './mock';
 import type { TrendingRegion } from '../theme/types';
 
-// Top Tháng / Năm: YouTube Music chỉ có bảng xếp hạng tuần → server ZYX (Supabase, Edge Function trending-sync) lưu
+// Top Tháng / Năm: YouTube Music chỉ có bảng xếp hạng tuần → server Ryuu (Supabase, Edge Function trending-sync) lưu
 // bảng xếp hạng tuần của YouTube Charts mỗi ngày rồi cộng dồn: Tháng = các tuần trong 31 ngày gần nhất, Năm = 365 ngày.
 // Mới chạy thì chưa đủ tuần (gathering: đã có / cần bao nhiêu tuần)
 export type SummedRange = 'week' | 'month' | 'year';

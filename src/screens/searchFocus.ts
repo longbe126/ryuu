@@ -1,4 +1,4 @@
-// Nhờ trang Tìm kiếm bật bàn phím (thanh "Search" của dock ZYX). Trang Tìm kiếm có thể chưa dựng xong lúc gọi
+// Nhờ trang Tìm kiếm bật bàn phím (thanh "Search" của dock Ryuu). Trang Tìm kiếm có thể chưa dựng xong lúc gọi
 // (lần đầu mở tab) → ghi nhớ yêu cầu, trang dựng xong thì tự lấy
 type Fn = () => void;
 let listener: Fn | null = null;

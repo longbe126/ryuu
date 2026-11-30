@@ -1,4 +1,4 @@
-// Dock kiểu Apple Music (Cài đặt → Kiểu dock → Apple Music), dựng theo trang thử "ZYX – Dock kiểu Apple Music":
+// Dock kiểu Apple Music (Cài đặt → Kiểu dock → Apple Music), dựng theo trang thử "Ryuu – Dock kiểu Apple Music":
 //  - thanh tab kính hình viên thuốc + nút Tìm kiếm tròn tách riêng bên phải + mini player dạng viên thuốc nằm trên
 //  - chạm tab: vệt chọn trượt sang (giãn nhẹ rồi co lại)
 //  - giữ / kéo trên thanh: vệt chọn phồng thành kính lúp nổi lên, phóng to icon bên dưới, trượt theo tay, kéo nhanh thì giãn
@@ -379,7 +379,7 @@ export function AppleDock({ active, onChange, onOpenPlayer, hidden }: { active: 
             <Pressable
               testID="dock-search"
               onPress={() => {
-                // giống dock ZYX: sang trang Tìm kiếm và bật luôn ô tìm kiếm (lịch sử trượt xuống, bàn phím hiện)
+                // giống dock Ryuu: sang trang Tìm kiếm và bật luôn ô tìm kiếm (lịch sử trượt xuống, bàn phím hiện)
                 onChange('search');
                 requestSearchFocus();
               }} {...squish(searchPress, 1.12)} style={[StyleSheet.absoluteFill, styles.center]}>

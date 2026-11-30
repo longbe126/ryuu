@@ -109,7 +109,7 @@ const CLIENT_TIMEOUT = 7000; // mỗi client tối đa 7 giây (lấy link + ki�
 // Nhớ client nào lấy link thành công lần gần nhất, lần sau thử nó ĐẦU TIÊN.
 // Trước đây luôn thử theo thứ tự cố định: client đầu mà hỏng thì phải chờ nó hết thời gian (tới 7 giây) mới sang client sau,
 // nên bài đầu tiên sau khi mở app hay phát chậm
-const CLIENT_KEY = 'zyx:ytClient';
+const CLIENT_KEY = 'ryuu:ytClient';
 let preferredClient: string | null = null;
 let preferredLoaded: Promise<void> | null = null;
 function loadPreferredClient() {
